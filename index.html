@@ -1,217 +1,74 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DEO IA</title><style>body{background:#0f0f1e;color:white;font-family:Arial;padding:15px}button{padding:12px;margin:5px;border-radius:20px;border:none;font-weight:bold;background:#2a2a4a;color:white}.card{background:#1e1e35;padding:15px;border-radius:15px;margin-top:10px}.vert{background:#00c853;color:white}.q{background:#00c853;color:white;padding:8px 10px;border-radius:20px;margin:3px}.rep{background:#1e1e35;border:2px solid #00c853;padding:15px;border-radius:15px;margin-top:10px;white-space:pre-line}input{width:95%;padding:12px;border-radius:10px}</style></head>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistant Fiscalité RDC</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#0f172a;color:white}
+  header{background:#1e3a8a;padding:18px;text-align:center}
+  header h1{margin:0;font-size:22px}
+  header p{margin:5px 0 0;opacity:.8;font-size:13px}
+  #chat{height:55vh;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+  .msg{padding:12px 14px;border-radius:15px;max-width:85%;line-height:1.5;font-size:15px}
+  .user{background:#2563eb;align-self:flex-end}
+  .bot{background:#1e293b;align-self:flex-start;white-space:pre-line}
+  #box{display:flex;gap:8px;padding:12px;background:#020617}
+  input{flex:1;padding:13px;border-radius:25px;border:none;outline:none}
+  button{padding:12px 18px;border:none;border-radius:25px;background:#facc15;font-weight:bold;cursor:pointer}
+  .sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px;background:#020617}
+  .sug span{background:#334155;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+</style>
+</head>
 <body>
-<h1>DEO IA - FISCALITE</h1><p>Site de Deo Mutombo - Kinshasa - 60 Notions - 50 Questions - 20 Quiz - 500 Lignes</p>
-<div class="card"><h2>BIENVENUE DEO!</h2><p>1. Mes Cours: Parties 2 a 8<br>2. Poser Question: Parties 9 a 13<br>3. Quiz: Parties 14 a 15<br>4. Tout est en-dessous, on ajoute petit a petit!</p></div>
-</body></html>
-<div class="card"><h2>PARTIE 2 - NOTIONS DE BASE</h2><p><b>1. IMPOT:</b> Prestation pecuniaire, sans contrepartie, pour charges publiques.</p><p><b>2. TAXE:</b> Avec contrepartie. Tu paies, tu recois un service. Ex: passeport, permis.</p><p><b>3. REDEVANCE:</b> Pour usage d un bien public. Ex: mine, riviere, marche, frequence radio.</p><p><b>4. GASTON JEZE:</b> L impot est une prestation pecuniaire requise des particuliers par voie d autorite, a titre definitif et sans contrepartie, en vue de la couverture des charges publiques.</p><p><b>5. PECUNIAIRE:</b> En argent. Pas en poulet, pas en manioc!</p><p><b>6. VOIE D AUTORITE:</b> Obligatoire. Etat impose, tu ne peux pas refuser.</p><p><b>7. DEFINITIF:</b> Tu ne recuperes jamais ton argent.</p><p><b>8. SANS CONTREPARTIE:</b> Tu ne recois rien en retour direct.</p><p><b>9. CHARGES PUBLIQUES:</b> Pour payer routes, ecoles, hopitaux, policiers.</p><p><b>10. DIFFERENCE:</b> IMPOT = SANS / TAXE = AVEC service / REDEVANCE = Pour USAGE bien public.</p></div>
-<div class="card"><h2>PARTIE 3 - CARACTERISTIQUES + FONCTIONS</h2><p><b>3 CARACTERISTIQUES DE L IMPOT:</b><br>1. Obligatoire - Personne ne peut refuser<br>2. Pecuniaire - En argent<br>3. Sans contrepartie - Sans retour direct</p><p><b>3 FONCTIONS DE L IMPOT:</b><br>1. REPARTITION: L Etat partage la richesse. Les riches paient plus.<br>2. INTERVENTIONNISME: L Etat utilise l impot pour orienter. Ex: taxe tabac pour diminuer tabac.<br>3. REDISTRIBUTION: L Etat prend aux riches pour aider les pauvres. Ex: bourse, aide sociale.</p><p><b>DIRECT vs INDIRECT:</b><br>DIRECT: Sur la personne ou revenu. Ex: IPR, IBP, Foncier.<br>INDIRECT: Sur la depense, cache dans le prix. Ex: TVA, Accises.</p><p><b>ASSIETTE:</b> C est sur quoi on calcule l impot. Ex: Ton salaire pour IPR.<br><b>TAUX:</b> Pourcentage qu on applique. Ex: 20% pour TVA.<br><b>BAREME:</b> Tableau avec les tranches pour IPR.<br><b>FAIT GENERATEUR:</b> Ce qui declenche l impot. Ex: Recevoir salaire = IPR.<br><b>EXIGIBILITE:</b> Moment ou l Etat peut reclamer l argent.</p></div>
-<div class="card">
-<h2>PARTIE 4 - IPR - IMPOT SUR REVENUS</h2>
-<p><b>IPR = Impot Professionnel sur les Revenus</b></p>
-<p><b>QUI PAIE?</b> Tout travailleur qui a un salaire.</p>
-<p><b>QUI RETIENT?</b> L employeur. C est la RETENUE A LA SOURCE.</p>
-<p><b>BAREME IPR:</b><br>
-0 a 40000 FC = 0%<br>
-40001 a 60000 FC = 10%<br>
-60001 a 80000 FC = 15%<br>
-80001 a 120000 FC = 20%<br>
-Plus de 120000 FC = 30%</p>
-<p><b>EXEMPLE CALCUL:</b><br>
-Salaire = 100.000 FC<br>
-Tu calcules par tranche, pas tout a 20%!</p>
-<p><b>PIEGE EXAMEN:</b> IPR est DIRECT, pas INDIRECT! IPR est sur le REVENU, pas sur la DEPENSE!</p>
-<p><b>NIF:</b> Numero d Identification Fiscale. Sans NIF, tu ne peux pas payer IPR.</p>
-<p><b>QUEL SALAIRE?</b> Salaire BRUT = Avant retenue. NET = Apres retenue.</p>
-</div>
-<div class="card">
-<h2>PARTIE 5 - TVA - TAXE SUR VALEUR AJOUTEE</h2>
-<p><b>TVA = Taxe sur la Valeur Ajoutee</b></p>
-<p><b>TAUX EN RDC:</b> 16% ! Retiens bien, 16% pas 20% !</p>
-<p><b>QUI PAIE VRAIMENT?</b> Le CONSOMMATEUR final! Toi quand tu achetes!</p>
-<p><b>QUI COLLECTE?</b> Le VENDEUR collecte pour l Etat.</p>
-<p><b>VALEUR AJOUTEE =</b> Prix de vente - Prix d achat.</p>
-<p><b>FORMULE:</b><br>
-TVA a payer = TVA COLLECTEE - TVA RECUPEREE<br>
-TVA Collectee = Sur tes VENTES<br>
-TVA Recuperee = Sur tes ACHATS</p>
-<p><b>EXEMPLE CALCUL:</b><br>
-<div class="card">
-<h2>PARTIE 6 - IBP - IMPOT SUR BENEFICES</h2>
-<p><b>IBP = Impot sur les Benefices et Profits</b></p>
-<p><b>QUI PAIE?</b> Les entreprises, les societes, les commercants.</p>
-<p><b>TAUX IBP:</b> 30% sur le benefice!</p>
-<p><b>BENEFICE = Recettes - Charges</b></p>
-<p><b>EXEMPLE CALCUL:</b><br>
-Recettes = 10.000.000 FC<br>
-Charges = 7.000.000 FC<br>
-Benefice = 3.000.000 FC<br>
-IBP a payer = 3.000.000 x 30% = 900.000 FC</p>
-<p><b>BENEFICE COMPTABLE vs FISCAL:</b><br>
-Comptable = Ce que tu as vraiment gagne.<br>
-Fiscal = Apres que l Etat enleve les charges non deductibles.</p>
-<p><b>CHARGES DEDUCTIBLES:</b> Loyer, Salaire, Electricite, Transport.<br>
-<b>NON DEDUCTIBLES:</b> Amendes, Depenses personnelles du patron.</p>
-<p><b>IMPOT MINIMUM:</b> Meme si tu as 0 benefice, tu paies 1% de ton Chiffre d Affaires! Minimum 1%!</p>
-<p><b>CHIFFRE D AFFAIRES =</b> Total de toutes tes ventes, sans enlever les charges.</p>
-<p><b>PIEGE EXAMEN:</b> IBP est DIRECT! Sur le BENEFICE, pas sur la VENTE!</p>
-</div>
-<div class="card">
-<h2>PARTIE 7 - AUTRES IMPOTS</h2>
-<p><b>1. IMPOT FONCIER:</b><br>
-Sur les maisons, parcelles, batiments.<br>
-Qui paie? Le proprietaire. Meme si la maison est vide!</p>
-<p><b>2. REVENUS LOCATIFS:</b><br>
-Sur l argent du loyer.<br>
-TAUX: 20% du loyer!<br>
-Exemple: Loyer 500.000 FC -> Impot = 100.000 FC</p>
-<p><b>3. PATENTE:</b><br>
-Pour avoir le droit d exercer un commerce.<br>
-Tu paies chaque annee pour ta boutique, ton magasin.</p>
-<p><b>4. DROITS D ACCISES:</b><br>
-Sur les produits de luxe ou dangereux.<br>
-Ex: Cigarette, Alcool, Parfum, Voiture de luxe.</p>
-<p><b>5. DROITS DE DOUANE - DGDA:</b><br>
-Sur les produits qui entrent au Congo.<br>
-Tu importes une voiture -> Tu paies a la douane.</p>
-<p><b>6. IMPOT SUR VEHICULE:</b><br>
-Vignette chaque annee pour ta voiture.</p>
-<p><b>PIEGE:</b> Foncier = Sur la MAISON. Locatifs = Sur le LOYER. Ne confonds pas!</p>
-</div>
-<div class="card">
-<h2>PARTIE 8 - CONTROLE + DGI, DGDA, DGRAD, DGRK</h2>
-<p><b>DGI = Direction Generale des Impots</b><br>
-Pour IPR, IBP, TVA, Foncier. C est la plus importante!</p>
-<p><b>DGDA = Direction Generale des Douanes et Accises</b><br>
-Pour les produits qui entrent au Congo + Accises.</p>
-<p><b>DGRAD = Direction Generale des Recettes Administratives</b><br>
-Pour les recettes de l administration: passeport, permis, amendes.</p>
-<p><b>DGRK = Direction Generale des Recettes de Kinshasa</b><br>
-Juste pour la ville de Kinshasa!</p>
-<p><b>CONTROLE FISCAL:</b><br>
-1. AVIS: L Etat t envoie un avis 15 JOURS avant.<br>
-2. VERIFICATION SUR PIECES: Ils regardent tes papiers au bureau.<br>
-3. VERIFICATION SUR PLACE: Ils viennent chez toi!</p>
-<p><b>SI ERREUR:</b><br>
-REDRESSEMENT = Ils corrigent ton calcul.<br>
-AMENDE = Tu paies plus.<br>
-Tu as 30 JOURS pour repondre!</p>
-<p><b>QUITTUS / QUITUS FISCAL:</b><br>
-Papier qui prouve que tu as tout paye. Sans lui, pas de marche public!</p>
-<p><b>FRAUDE vs EVASION:</b><br>
-FRAUDE = Illegal! Tu caches
-  <div class="card">
-<h2>PARTIE 9 - QUESTIONS 1 A 10</h2>
-<p><b>Q1: C est quoi l impot selon Gaston Jeze?</b><br>R: Prestation pecuniaire, par voie d autorite, definitif, sans contrepartie, pour charges publiques.</p>
-<p><b>Q2: Difference entre Impot et Taxe?</b><br>R: Impot = SANS contrepartie. Taxe = AVEC contrepartie.</p>
-<p><b>Q3: C est quoi une Redevance?</b><br>R: Pour usage d un bien public. Ex: mine, marche.</p>
-<p><b>Q4: C est quoi l assiette?</b><br>R: Sur quoi on calcule. Ex: Salaire pour IPR.</p>
-<p><b>Q5: C est quoi le Fait Generateur?</b><br>R: Ce qui declenche l impot. Ex: Recevoir salaire.</p>
-<p><b>Q6: C est quoi le Taux?</b><br>R: Pourcentage. Ex: TVA 16%.</p>
-<p><b>Q7: 3 Caracteristiques de l impot?</b><br>R: Obligatoire, Pecuniaire, Sans contrepartie.</p>
-<p><b>Q8: 3 Fonctions de l impot?</b><br>R: Repartition, Interventionnisme, Redistribution.</p>
-<p><b>Q9: Impot Direct ou Indirect? IPR?</b><br>R: DIRECT! Sur le revenu.</p>
-<p><b>Q10: Impot Direct ou Indirect? TVA?</b><br>R: INDIRECT! Sur la depense.</p>
-  </div>
-  <div class="card">
-<h2>PARTIE 10 - QUESTIONS 11 A 20</h2>
-<p><b>Q11: Taux TVA en RDC?</b><br>R: 16% !</p>
-<p><b>Q12: Formule TVA a payer?</b><br>R: TVA Collectee - TVA Recuperee</p>
-<p><b>Q13: Qui paie vraiment la TVA?</b><br>R: Le consommateur final.</p>
-<p><b>Q14: C est quoi le Credit TVA?</b><br>R: Quand TVA Recuperee est plus grande, l Etat te doit.</p>
-<p><b>Q15: Qui retient l IPR?</b><br>R: L employeur, retenue a la source.</p>
-<p><b>Q16: Taux IBP?</b><br>R: 30% sur le benefice.</p>
-<p><b>Q17: Formule Benefice?</b><br>R: Recettes - Charges</p>
-<p><b>Q18: Impot Minimum, c est combien?</b><br>R: 1% du Chiffre d Affaires.</p>
-<p><b>Q19: Revenus Locatifs, taux?</b><br>R: 20% du loyer.</p>
-<p><b>Q20: Difference Foncier et Locatifs?</b><br>R: Foncier = Sur la MAISON. Locatifs = Sur le LOYER.</p>
-  </div>
-  <div class="card">
-<h2>PARTIE 11 - QUESTIONS 21 A 30</h2>
-<p><b>Q21: DGI, c est quoi?</b><br>R: Direction Generale des Impots. Pour IPR, IBP, TVA.</p>
-<p><b>Q22: DGDA, c est quoi?</b><br>R: Douanes et Accises. Pour produits qui entrent au Congo.</p>
-<p><b>Q23: DGRAD, c est quoi?</b><br>R: Recettes Administratives. Passeport, permis.</p>
-<p><b>Q24: DGRK, c est quoi?</b><br>R: Recettes de Kinshasa. Juste pour Kinshasa.</p>
-<p><b>Q25: Controle fiscal, combien de jours avant?</b><br>R: 15 JOURS avant, avec un AVIS.</p>
-<p><b>Q26: Difference Verification sur pieces et sur place?</b><br>R: Pieces = Au bureau. Sur place = Ils viennent chez toi.</p>
-<p><b>Q27: Fraude vs Evasion?</b><br>R: Fraude = Illegal, prison. Evasion = Legal, malin.</p>
-<p><b>Q28: C est quoi le Redressement?</b><br>R: L Etat corrige ton calcul d impot.</p>
-<p><b>Q29: C est quoi le Quitus Fiscal?</b><br>R: Papier qui prouve que tu as tout paye.</p>
-<p><b>Q30: Prescription, c est combien d annees?</b><br>R: 3 ans. Apres 3 ans, l Etat ne peut plus reclamer.</p>
-  </div>
-  <div class="card">
-<h2>PARTIE 12 - QUESTIONS 31 A 40 + CALCULS</h2>
-<p><b>Q31: Salaire 100.000 FC, IPR? Calcule par tranche!</b><br>R: Ne mets pas tout a 20%! Tu calcules tranche par tranche.</p>
-<p><b>Q32: Vente 1.000.000 FC, TVA Collectee?</b><br>R: 1.000.000 x 16% = 160.000 FC</p>
-<p><b>Q33: Achat 500.000 FC, TVA Recuperee?</b><br>R: 500.000 x 16% = 80.000 FC</p>
-<p><b>Q34: TVA a payer dans Q32-Q33?</b><br>R: 160.000 - 80.000 = 80.000 FC</p>
-<p><b>Q35: Recettes 10.000.000, Charges 7.000.000, IBP?</b><br>R: Benefice 3.000.000 x 30% = 900.000 FC</p>
-<p><b>Q36: Loyer 500.000 FC, Impot Locatif?</b><br>R: 500.000 x 20% = 100.000 FC</p>
-<p><b>Q37: Chiffre d Affaires 5.000.000 FC, Impot Minimum?</b><br>R: 5.000.000 x 1% = 50.000 FC</p>
-<p><b>Q38: C est quoi le NIF?</b><br>R: Numero d
-  <div class="card">
-<h2>PARTIE 13 - QUESTIONS PIEGES 41 A 50</h2>
-<p><b>Q41: PIEGE: TVA est-elle une charge pour l entreprise?</b><br>R: NON! Elle est NEUTRE. Le consommateur paie.</p>
-<p><b>Q42: PIEGE: IPR est-il sur la depense?</b><br>R: NON! Sur le REVENU, sur le SALAIRE.</p>
-<p><b>Q43: PIEGE: Taxe et Impot, c est pareil?</b><br>R: NON! Taxe = AVEC contrepartie. Impot = SANS.</p>
-<p><b>Q44: PIEGE: Si tu as 0 benefice, tu paies 0 IBP?</b><br>R: NON! Tu paies IMPOT MINIMUM 1% du CA.</p>
-<p><b>Q45: PIEGE: Amende, c est deductible?</b><br>R: NON! Amende = NON deductible.</p>
-<p><b>Q46: PIEGE: Droit de douane, qui le paie?</b><br>R: Celui qui IMPORTE au Congo.</p>
-<p><b>Q47: PIEGE: TVA sur Ecole, Hopital?</b><br>R: EXONERE! 0% TVA.</p>
-<p><b>Q48: PIEGE: Qui paie l Impot Foncier si
-  <div class="card">
-<h2>PARTIE 14 - QUIZ INTERACTIF - Teste-toi!</h2>
-<p><b>Question 1: Taux TVA en RDC?</b></p>
-<button onclick="alert('BRAVO! 16% est correct!')">A) 16%</button>
-<button onclick="alert('NON! Pas 20%, c est 16%!')">B) 20%</button>
-<button onclick="alert('NON! Pas 30%, c est 16%!')">C) 30%</button>
-<p><b>Question 2: IPR est Direct ou Indirect?</b></p>
-<button onclick="alert('BRAVO! IPR est DIRECT!')">A) DIRECT</button>
-<button onclick="alert('NON! IPR est DIRECT, pas Indirect!')">B) INDIRECT</button>
-<p><b>Question 3: IBP, taux?</b></p>
-<button onclick="alert('BRAVO! 30%!')">A) 30%</button>
-<button onclick="alert('NON! C est 30%, pas 16%!')">B) 16%</button>
-<p><b>Question 4: DGI, c est pour quoi?</b></p>
-<button onclick="alert('BRAVO! IPR, IBP, TVA!')">A) IPR, IBP, TVA</button>
-<button onclick="alert('NON! Ca c est DGDA!')">B) Douane
-  <div class="card" style="background:#dcfce7;border:3px solid #22c55e">
-<h2>🎉 PARTIE 15 - TU ES PRET! REVISION FINALE</h2>
-<p><b>PLAN DE REVISION 3 JOURS:</b><br>
-JOUR 1: Relis Parties 1-4 (Definitions + IPR)<br>
-JOUR 2: Relis Parties 5-8 (TVA, IBP, Autres Impots)<br>
-JOUR 3: Fais Parties 9-14 (Questions + Quiz) 2 fois!</p>
-<p><b>5 CHOSES A NE JAMAIS OUBLIER:</b><br>
-1. TVA = 16%<br>
-2. IBP = 30%<br>
-3. Locatifs = 20%<br>
-4. IPR = Par TRANCHE, pas tout a 20%!<br>
-5. Impot = SANS contrepartie, Taxe = AVEC</p>
-<p><b>LE JOUR DE L EXAMEN:</b><br>
-- Lis bien la question<br>
-- Si on dit VENTE -> Pense TVA<br>
-- Si on dit SALAIRE -> Pense IPR<br>
-- Si on dit BENEFICE -> Pense IBP<br>
-- Si on dit LOYER -> Pense 20%</p>
-<p><b>DEO, TU VAS REUSSIR! TU AS TRAVAILLE DUR!</b></p>
+<header>
+  <h1>🇨🇩 Assistant Fiscalité RDC</h1>
+  <p>Par Deo • TVA • IPR • DGI • DGDA • Impôts</p>
+</header>
+
+<div id="chat"></div>
+
+<div class="sug">
+  <span onclick="ask('C’est quoi la TVA en RDC ?')">TVA en RDC ?</span>
+  <span onclick="ask('C’est quoi l’IPR ?')">IPR ?</span>
+  <span onclick="ask('Quand payer ses impôts ?')">Quand payer ?</span>
+  <span onclick="ask('C’est quoi la DGI ?')">C’est quoi la DGI ?</span>
 </div>
 
-<div class="card">
-<h2>❓ !</h2>
-<p>Ecris ta question sur la fiscalite:</p>
-<input id="maQuestion" type="text" placeholder="Ex: C est quoi TVA?" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc">
-<br><br>
-<button onclick="repondreQuestion()" style="background:#2563eb;color:white;padding:12px;width:100%;border:none;border-radius:10px;font-weight:bold">POSER MA QUESTION</button>
-<p id="reponseIA" style="margin-top:15
+<div id="box">
+  <input id="q" placeholder="Pose ta question fiscalité..." onkeydown="if(event.key==='Enter')send()">
+  <button onclick="send()">Envoyer</button>
 </div>
+
 <script>
-function repondreQuestion(){
-var q=document.getElementById('maQuestion').value.toLowerCase();
-var r=document.getElementById('reponseIA');
-if(q.includes('tva')){r.innerText='TVA = 16%. Collectee - Recuperee.';}
-else if(q.includes('ipr')){r.innerText='IPR = Sur le salaire. Par TRANCHE.';}
-else if(q.includes('ibp')){r.innerText='IBP = 30% sur le benefice.';}
-else{r.innerText='Relis les cartes 1 a 8!';}
+const chat = document.getElementById('chat');
+function add(text, who){
+  const d=document.createElement('div');
+  d.className='msg '+who; d.textContent=text;
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
 }
-  </script>
-  </body>
-  </html>
+function getAnswer(q){
+  q=q.toLowerCase();
+  if(q.includes('tva')) return "💰 TVA EN RDC\n\n• Taux normal : 16%\n• C'est la Taxe sur la Valeur Ajoutée.\n• Elle s'applique sur la vente de biens et services.\n• L'entreprise collecte la TVA pour l'Etat (DGI).\n\nExemple : Tu vends à 100.000 CDF, tu ajoutes 16% = 16.000 CDF de TVA. Le client paie 116.000 CDF.";
+  if(q.includes('ipr') || q.includes('revenu') || q.includes('salaire')) return "👨🏾‍💼 IPR - Impôt Professionnel sur les Revenus\n\n• C'est l'impôt sur ton salaire ou tes revenus.\n• Ton employeur le retient chaque mois sur ton salaire et le verse à la DGI.\n• Le taux dépend du montant : plus tu gagnes, plus le taux monte (barème progressif).\n• Si tu es indépendant, tu dois déclarer toi-même.";
+  if(q.includes('dgi')) return "🏛️ DGI = Direction Générale des Impôts\n\n• C'est l'administration qui s'occupe des impôts en RDC.\n• Elle gère : TVA, IPR, Impôt sur les sociétés, etc.\n• Site : dgi.gouv.cd\n• Tu dois t'y enregistrer pour avoir un Numéro Impôt.";
+  if(q.includes('dgda') || q.includes('douane')) return "🛃 DGDA = Direction Générale des Douanes et Accises\n\n• Elle s'occupe des taxes à la frontière.\n• Quand tu importes des marchandises, tu paies des droits de douane à la DGDA.\n• C'est différent de la DGI.";
+  if(q.includes('quand') || q.includes('payer') || q.includes('déclar') || q.includes('declar')) return "📅 QUAND PAYER ?\n\n• TVA : déclaration mensuelle, avant le 15 du mois suivant.\n• IPR : retenu chaque mois par l'employeur.\n• Impôt sur les sociétés : déclaration annuelle.\n• Astuce : Ne jamais attendre le dernier jour, le système bug souvent.";
+  if(q.includes('société') || q.includes('societe') || q.includes('entreprise') || q.includes('créer') || q.includes('creer')) return "🏢 CRÉER UNE ENTREPRISE EN RDC\n\n1. Aller au Guichet Unique (GUCE)\n2. Obtenir RCCM + Numéro Impôt\n3. Ouvrir un compte bancaire\n4. T'enregistrer à la DGI\n\nAprès ça, tu dois déclarer tes impôts chaque mois.";
+  if(q.includes('bonjour') || q.includes('salut') || q.includes('hello')) return "Salut ! 👋 Je suis ton Assistant Fiscalité RDC.\nPose-moi une question sur TVA, IPR, DGI, DGDA...";
+  if(q.includes('merci')) return "De rien Deo ! 😊 C'est pour ça que je suis là. Tu as une autre question fiscalité ?";
+  if(q.includes('qui') && q.includes('créé')) return "Ce site a été créé par Deo, avec l'aide de Meta AI. 🇨🇩";
+  return "Je n'ai pas encore cette réponse exacte, mais voici ce que je sais :\n\n• Pour TVA, tape : TVA\n• Pour salaire, tape : IPR\n• Pour impôts, tape : DGI\n\nPose ta question autrement, je vais t'aider !";
+}
+function ask(text){ document.getElementById('q').value=text; send(); }
+function send(){
+  const input=document.getElementById('q');
+  const val=input.value.trim(); if(!val) return;
+  add(val,'user'); input.value='';
+  setTimeout(()=>add(getAnswer(val),'bot'),400);
+}
+add("Salut Deo ! 👋 Bienvenue sur ton Assistant Fiscalité RDC.\n\nPose-moi une question : TVA, IPR, DGI, Quand payer ?",'bot');
+</script>
+</body>
+</html>
