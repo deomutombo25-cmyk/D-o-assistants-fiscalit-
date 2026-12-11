@@ -38,6 +38,10 @@ width:100%;
 margin-top:8px;
 font-size:16px
 }
+.btn1{background:#007FFF !important}
+.btn2{background:#16a34a !important}
+.btn3{background:#ea580c !important}
+.btn4{background:#dc2626 !important}
 input,select{
 width:100%;
 padding:14px;
@@ -57,6 +61,14 @@ color:#166534;
 font-size:18px;
 line-height:1.6
 }
+.fc-big{
+font-size:22px;
+color:#166534
+}
+.dollar-petit{
+font-size:14px;
+color:#666
+}
 .machine{
 background:linear-gradient(
 135deg,#0f172a,#007FFF);
@@ -70,6 +82,49 @@ text-align:center
 background:white;
 color:black
 }
+.dollar{
+background:linear-gradient(
+135deg,#16a34a,#065f46);
+color:white;
+padding:20px;
+border-radius:20px;
+text-align:center
+}
+.dollar input{
+background:white;
+color:black
+}
+.exam-box{
+background:linear-gradient(
+135deg,#9333ea,#4c1d95);
+color:white;
+padding:20px;
+border-radius:20px;
+text-align:center
+}
+.q{
+background:#f3e8ff;
+padding:15px;
+border-radius:15px;
+margin-top:12px;
+border-left:5px solid #9333ea;
+color:#111827
+}
+.q button{
+background:white;
+color:#111827;
+border:2px solid #9333ea;
+margin-top:6px;
+text-align:left
+}
+.q button.bon{
+background:#16a34a;
+color:white
+}
+.q button.mauvais{
+background:#dc2626;
+color:white
+}
 .theorie{
 background:#eff6ff;
 padding:15px;
@@ -77,9 +132,7 @@ border-radius:15px;
 margin-top:12px;
 border-left:5px solid #007FFF
 }
-.theorie h3{
-color:#007FFF
-}
+.theorie h3{color:#007FFF}
 .cal{
 background:#ecfdf5;
 padding:15px;
@@ -122,19 +175,92 @@ footer{padding:20px;opacity:0.7}
 <body>
 <header>
 <h1>🇨🇩 MACHINE FISCALE RDC</h1>
-<p>Par Deo - Calcule en 2 secondes</p>
+<p>Par Deo - FC + $ + EXAMEN</p>
+<p style="background:yellow;
+color:black;padding:8px;
+border-radius:10px">
+⚠️ ON PAIE EN FC A LA DGI !
+</p>
 </header>
+
+<div class="card">
+<div class="exam-box">
+<h2>🎓 CHOISIS TON EXAMEN</h2>
+<p>Clique sur TON bouton !</p>
+<p><b>Reussir : 6/10</b><br>
+5/10 = ECHEC !</p>
+<p>Score : <b id="scoreExam">
+0 / 10</b><br>
+Classe : <b id="classeAffichee">
+Aucune</b><br>
+Vues : <b id="vusExam">
+0 / 50</b></p>
+</div>
+
+<button class="btn1"
+onclick="ouvrirExamen('1')">
+📘 EXAMEN 1ère HUMANITÉ<br>
+<small>50 Questions Faciles</small>
+</button>
+<button class="btn2"
+onclick="ouvrirExamen('2')">
+📗 EXAMEN 2ème HUMANITÉ<br>
+<small>50 Questions Moyennes</small>
+</button>
+<button class="btn3"
+onclick="ouvrirExamen('3')">
+📙 EXAMEN 3ème HUMANITÉ<br>
+<small>50 Questions Difficiles</small>
+</button>
+<button class="btn4"
+onclick="ouvrirExamen('4')">
+📕 EXAMEN 4ème HUMANITÉ<br>
+<small>50 Questions Tres Difficiles</small>
+</button>
+
+<button onclick="recommencerExam()"
+style="background:#9333ea">
+🔄 Nouvel Examen - 10 Nouvelles
+</button>
+<div id="resExam" class="result"
+style="display:none"></div>
+<div id="listeQuestions"></div>
+</div>
+
+<div class="card">
+<div class="dollar">
+<h2>💵 TAUX DE CHANGE</h2>
+<p><b>1 $ = Combien de FC ?</b></p>
+<input type="number" id="tauxDollar"
+value="2800" oninput="convertir()">
+<p><b>FC en $ :</b></p>
+<input type="number" id="fcVersDollar"
+placeholder="Ex: 280000 FC"
+oninput="convertir()">
+<div id="resConvert" class="result"
+style="background:white">
+Ecris un montant en FC !
+</div>
+<p><b>$ en FC :</b></p>
+<input type="number" id="dollarVersFc"
+placeholder="Ex: 100 $"
+oninput="convertir2()">
+<div id="resConvert2" class="result"
+style="background:white">
+Ecris un montant en $ !
+</div>
+</div>
+</div>
 
 <div class="card">
 <div class="machine">
 <h2>⚡ MACHINE UNIVERSELLE</h2>
-<p>Choisis, écris, ça calcule !</p>
 <select id="typeImpot"
 onchange="machine()">
 <option value="tva">TVA - 16%</option>
 <option value="ipr">IPR - Salaire</option>
 <option value="is">IS - 30%</option>
-<option value="irl">IRL - Loyer 20%</option>
+<option value="irl">IRL - 20%</option>
 <option value="cnss">CNSS - 18%</option>
 <option value="dividende">
 Dividendes 20%</option>
@@ -145,12 +271,10 @@ Penalite 10%</option>
 <option value="acompte">
 Acompte IS</option>
 </select>
-<input type="number"
-id="montantMachine"
-placeholder="Ex: 1000000"
+<input type="number" id="montantMachine"
+placeholder="Ex: 1000000 FC"
 oninput="machine()">
-<div id="resMachine"
-class="result"
+<div id="resMachine" class="result"
 style="background:white">
 👆 Ecris un montant !
 </div>
@@ -160,115 +284,106 @@ style="background:white">
 <div class="card">
 <h2>⏰ DELAI 15 JOURS DGI</h2>
 <div class="delai">
-<h3>⏰ 15 JOURS - C'EST LA LOI !</h3>
+<h3>⏰ 15 JOURS !</h3>
 <p><b>Physique = 15 jours</b></p>
 <p><b>Morale = 15 jours</b></p>
-<p>Loi 004/2003 - Art.1 LPF</p>
+<p>Loi 004/2003 Art.1</p>
 </div>
 <p><b>Tu as commence quand ?</b></p>
-<input type="date"
-id="dateDebut"
+<input type="date" id="dateDebut"
 onchange="calculDelai()">
 <button onclick="calculDelai()">
 Calculer ma Date Limite
 </button>
-<div class="result"
-id="resDelai"
+<div class="result" id="resDelai"
 style="display:none"></div>
 </div>
 
 <div class="card">
-<h2>🧮 TOUS LES CALCULATEURS</h2>
+<h2>🧮 CALCULATEURS EN FC</h2>
 <h3>1. TVA 16%</h3>
 <input type="number" id="mTVA"
-placeholder="Prix sans TVA"
+placeholder="Prix en FC"
 oninput="cTVA()">
 <div class="result" id="rTVA"
 style="display:none"></div>
-
-<h3>2. IPR - Salaire</h3>
+<h3>2. IPR</h3>
 <input type="number" id="mIPR"
-placeholder="Salaire brut"
+placeholder="Salaire en FC"
 oninput="cIPR()">
 <div class="result" id="rIPR"
 style="display:none"></div>
-
-<h3>3. IS - 30%</h3>
+<h3>3. IS 30%</h3>
 <input type="number" id="mIS"
-placeholder="Benefice"
+placeholder="Benefice en FC"
 oninput="cIS()">
 <div class="result" id="rIS"
 style="display:none"></div>
-
-<h3>4. IRL - 20%</h3>
+<h3>4. IRL 20%</h3>
 <input type="number" id="mIRL"
-placeholder="Loyer"
+placeholder="Loyer en FC"
 oninput="cIRL()">
 <div class="result" id="rIRL"
 style="display:none"></div>
-
 <h3>5. CNSS 18%</h3>
 <input type="number" id="mCNSS"
-placeholder="Salaire brut"
+placeholder="Salaire en FC"
 oninput="cCNSS()">
 <div class="result" id="rCNSS"
 style="display:none"></div>
-
 <h3>6. Dividendes 20%</h3>
 <input type="number" id="mDiv"
-placeholder="Montant"
+placeholder="Montant en FC"
 oninput="cDiv()">
 <div class="result" id="rDiv"
 style="display:none"></div>
-
 <h3>7. Douane</h3>
 <input type="number" id="mDouane"
-placeholder="Valeur marchandise"
+placeholder="Valeur en FC"
 oninput="cDouane()">
 <div class="result" id="rDouane"
 style="display:none"></div>
-
 <h3>8. Penalite 10%</h3>
 <input type="number" id="mPen"
-placeholder="Impot en retard"
+placeholder="Impot en FC"
 oninput="cPen()">
 <div class="result" id="rPen"
 style="display:none"></div>
-
 <h3>9. Acompte IS</h3>
 <input type="number" id="mAcompte"
-placeholder="Benefice annuel"
+placeholder="Benefice en FC"
 oninput="cAcompte()">
 <div class="result" id="rAcompte"
 style="display:none"></div>
-
 <h3>10. Patente</h3>
 <select id="mPatente"
 onchange="cPatente()">
-<option value="0">Choisis activite</option>
+<option value="0">
+Choisis activite</option>
 <option value="50000">
-Petit commerce 50000</option>
+Petit 50000 FC</option>
 <option value="150000">
-Boutique 150000</option>
+Boutique 150000 FC</option>
 <option value="300000">
-Grande boutique 300000</option>
+Grande 300000 FC</option>
 <option value="500000">
-Grande entreprise 500000</option>
+Entreprise 500000 FC</option>
 </select>
 <div class="result" id="rPatente"
 style="display:none"></div>
-
 <h3>11. Vignette</h3>
 <select id="mVignette"
 onchange="cVignette()">
-<option value="0">Choisis vehicule</option>
-<option value="30000">Moto 30000</option>
+<option value="0">
+Choisis vehicule</option>
+<option value="30000">
+Moto 30000 FC</option>
 <option value="50000">
-Voiture 50000</option>
+Voiture 50000 FC</option>
 <option value="100000">
-4x4 100000</option>
+4x4 100000 FC</option>
 <option value="200000">
-Camion 200000</option>
+Camion 200000 FC</option>
 </select>
 <div class="result" id="rVignette"
 style="display:none"></div>
@@ -276,160 +391,75 @@ style="display:none"></div>
 
 <div class="card">
 <h2>📚 GRANDE THEORIE</h2>
-
 <div class="theorie">
-<h3>1. IMPOT selon GASTON JEZE</h3>
+<h3>1. GASTON JEZE</h3>
 <p><b>"Prestation pecuniaire
 requise par voie d'autorite,
 a titre definitif et sans
-contrepartie, pour couvrir
-les charges publiques."</b></p>
-<p>En simple : L'Etat te demande
-de l'argent obligatoirement,
-sans te donner quelque chose
-directement en retour.
-C'est pour routes, ecoles,
-hopitaux.</p>
+contrepartie."</b></p>
 </div>
-
 <div class="theorie">
 <h3>2. FONCTIONS (3)</h3>
-<p><b>1. Financiere :</b>
-Donner argent a l'Etat.<br>
-<b>2. Economique :</b>
-Encourager ou decourager.
-Ex: Taxer tabac.<br>
-<b>3. Sociale :</b>
-Reduire inegalites.
-Riches paient plus.</p>
+<p>Financiere, Economique,
+Sociale</p>
 </div>
-
 <div class="theorie">
 <h3>3. CARACTERES (5)</h3>
-<p>✅ Obligatoire<br>
-✅ Pecuniaire<br>
-✅ Definitif<br>
-✅ Sans contrepartie<br>
-✅ Par voie d'autorite</p>
+<p>Obligatoire, Pecuniaire,
+Definitif, Sans contrepartie,
+Par voie d'autorite</p>
 </div>
-
 <div class="theorie">
-<h3>4. C'EST QUOI LA TAXE ?</h3>
-<p><b>Tu paies EN ECHANGE
-d'un service.</b><br>
-Ex: Taxe passeport,
-Taxe marche.</p>
+<h3>4. TAXE</h3>
+<p>Tu paies EN ECHANGE
+d'un service.</p>
 </div>
-
 <div class="theorie">
 <h3>5. IMPOT vs TAXE</h3>
-<p><b>IMPOT :</b><br>
-Sans contrepartie.<br>
-Obligatoire pour tous.<br>
-Ex: TVA, IPR, IS.<br><br>
-<b>TAXE :</b><br>
-Avec service en retour.<br>
-Tu paies si tu utilises.<br>
-Ex: Taxe passeport.</p>
+<p>IMPOT : Sans contrepartie.
+TAXE : Avec service.</p>
 </div>
-
 <div class="delai">
-<h3>6. DELAI DGI - 15 JOURS</h3>
-<p><b>Physique = 15 JOURS</b><br>
-Apres debut activite.<br><br>
-<b>Morale = 15 JOURS</b><br>
-Apres debut activite.</p>
-<p><b>Loi :</b> 004/2003<br>
-Art.1 LPF</p>
-<p><b>Exemple :</b><br>
-Tu commences le 1er Nov<br>
-= Limite le 16 Nov</p>
-<p><b>Si tu changes adresse,
-gerant, activite :</b><br>
-Signaler aussi en 15 jours !</p>
-<p><b>TVA :</b> Avant de commencer,
-ou max 15 jours apres.<br>
-Retard TVA = 500.000 FC</p>
-<p><b>GUCE :</b> RCCM + NIF
-en meme temps, en 3 jours.
-Mais regle 15 jours reste !</p>
+<h3>6. DELAI 15 JOURS</h3>
+<p>Physique = 15 JOURS<br>
+Morale = 15 JOURS</p>
+<p>Loi 004/2003 Art.1</p>
 </div>
-
 <div class="theorie">
 <h3>7. NUMERO IMPOT</h3>
-<p><b>C'est ton identifiant fiscal.</b><br>
-Comme ta carte d'identite,
-mais pour les impots.</p>
-<p><b>Comment l'obtenir ?</b><br>
-1. Aller a la DGI<br>
-2. Carte + Photo + Adresse<br>
-+ Statuts si entreprise<br>
-3. Remplir formulaire<br>
-4. Deposer dossier<br>
-5. Recevoir NIF en 15 jours !</p>
+<p>DGI, Carte, Photo,
+Adresse, Formulaire</p>
 </div>
-
 <div class="theorie">
-<h3>8. QUI SUPPORTE LE POIDS ?</h3>
-<p><b>Contribuable :</b><br>
-Celui qui paie VRAIMENT.<br>
-Ex: Toi tu paies TVA.<br><br>
-<b>Redevable :</b><br>
-Celui qui COLLECTE et VERSE.<br>
-Ex: Commercant collecte
-ta TVA et donne a la DGI.</p>
-</div>
-
-<div class="warn">
-<h3>9. NOTIONS DE BASE</h3>
-<p><b>Assiette :</b> Base de calcul.<br>
-Ex: Salaire = assiette IPR.<br>
-<b>Liquidation :</b> Calcul.<br>
-Ex: 100000 x 16% = 16000<br>
-<b>Recouvrement :</b> Paiement.<br>
-<b>Taux :</b> Pourcentage.<br>
-<b>Exoneration :</b> Tu ne paies pas.</p>
+<h3>8. QUI SUPPORTE ?</h3>
+<p>Contribuable : Paie.
+Redevable : Collecte.</p>
 </div>
 </div>
 
 <div class="card">
-<h2>⚖️ PROCEDURE FISCALE - 5 Etapes</h2>
+<h2>⚖️ PROCEDURE - 5 Etapes</h2>
 <div class="theorie">
-<h3>ETAPE 1 : DECLARATION</h3>
-<p>Tu DOIS declarer ce que
-tu as gagne. Chaque mois
-avant le 15, chaque annee
-avant le 31 Mars.</p>
+<h3>1. DECLARATION</h3>
+<p>Chaque mois avant le 15</p>
 </div>
 <div class="theorie">
-<h3>ETAPE 2 : CONTROLE</h3>
-<p>La DGI verifie si c'est vrai.
-Factures, releves, visite.
-Si faux = Redressement.</p>
+<h3>2. CONTROLE</h3>
+<p>DGI verifie. Si faux
+= Redressement.</p>
 </div>
 <div class="theorie">
-<h3>ETAPE 3 : RECOUVREMENT</h3>
-<p><b>Volontaire :</b> Tu paies
-toi-meme a temps.<br>
-<b>Force :</b> Saisie compte,
-saisie biens, blocage.</p>
+<h3>3. RECOUVREMENT</h3>
+<p>Volontaire ou Force.</p>
 </div>
 <div class="rouge">
-<h3>ETAPE 4 : CONTENTIEUX</h3>
-<p>Si tu n'es pas d'accord :<br>
-1. Lettre a la DGI<br>
-2. Chef superieur<br>
-3. Tribunal<br>
-Tu paies d'abord,
-tu reclames apres.</p>
+<h3>4. CONTENTIEUX</h3>
+<p>Lettre, Chef, Tribunal.</p>
 </div>
 <div class="rouge">
-<h3>ETAPE 5 : PENALITES</h3>
-<p>Retard declaration : +10%<br>
-Retard paiement : +10%
-+ interets<br>
-Fraude : 50% a 100%
-+ prison possible</p>
+<h3>5. PENALITES</h3>
+<p>Retard +10%
+Fraude 50% a 100%</p>
 </div>
 </div>
 
@@ -446,297 +476,571 @@ style="display:none"></div>
 
 <div class="card">
 <h2>📋 Tous les Taux</h2>
-<div class="tax"><span>TVA</span><b>16%</b></div>
-<div class="tax"><span>IPR</span><b>15% a 30%</b></div>
-<div class="tax"><span>IS</span><b>30%</b></div>
-<div class="tax"><span>IRL</span><b>20%</b></div>
-<div class="tax"><span>CNSS</span><b>18%</b></div>
-<div class="tax"><span>Dividendes</span><b>20%</b></div>
-<div class="tax"><span>Douane</span><b>10% + TVA</b></div>
-<div class="tax"><span>Penalite</span><b>10%</b></div>
-<div class="tax"><span>Delai DGI</span><b>15 JOURS</b></div>
+<div class="tax"><span>TVA</span>
+<b>16%</b></div>
+<div class="tax"><span>IPR</span>
+<b>15% a 30%</b></div>
+<div class="tax"><span>IS</span>
+<b>30%</b></div>
+<div class="tax"><span>IRL</span>
+<b>20%</b></div>
+<div class="tax"><span>CNSS</span>
+<b>18%</b></div>
+<div class="tax"><span>Delai DGI</span>
+<b>15 JOURS</b></div>
+<div class="tax"><span>1 $</span>
+<b id="tauxAff">2800 FC</b></div>
 </div>
 
-<div class="card">
-<h2>📅 Calendrier</h2>
-<div class="cal">
-<h3>Chaque Mois - Avant 15</h3>
-<p>TVA + IPR</p>
-</div>
-<div class="cal">
-<h3>Chaque Annee - Avant 31 Mars</h3>
-<p>IS Entreprise</p>
-</div>
-<div class="cal">
-<h3>Chaque Annee - Janvier</h3>
-<p>Patente + Vignette</p>
-</div>
-<div class="cal">
-<h3>Debut activite - 15 Jours</h3>
-<p>Demande Numero Impot !</p>
-</div>
-</div>
-
-<footer>© 2026 Machine Fiscale RDC
+<footer>© 2026 Machine Fiscale
 - Cree par Deo 🇨🇩</footer>
 <script>
+// --- EXAMEN : PETITES LIGNES ---
+// Chaque question = 1 petite ligne
+// Format : Q | Bonne | Fausse1 | Fausse2
+let B1=[
+"Impot selon Jeze?|Prestation pecuniaire|Cadeau|Service|0",
+"Qui a defini l'impot?|Gaston Jeze|Adam Smith|Karl Marx|0",
+"Caracteres de l'impot?|5|3|10|0",
+"Impot est?|Obligatoire|Facultatif|Gratuit|0",
+"Impot paye en?|Argent|Riz|Vetements|0",
+"Taxe = ?|Paiement contre service|Sans contrepartie|Don|0",
+"Impot vs Taxe?|Taxe avec service|Pareil|Taxe gratuite|0",
+"Fonction financiere?|Donner argent Etat|Faire fete|Dormir|0",
+"Fonction sociale?|Reduire inegalites|Augmenter|Rien|0",
+"Fonction economique?|Encourager|Dormir|Manger|0",
+"Qui collecte impots?|DGI|Police|Ecole|0",
+"DGI = ?|Dir. Generale Impots|Dir. Jeux|Dir. Gens|0",
+"TVA = ?|Taxe Valeur Ajoutee|Taxe Vite|Tres Vite|0",
+"Taux TVA?|16%|10%|30%|0",
+"Qui paie TVA?|Consommateur|President|Personne|0",
+"Contribuable = ?|Paie vraiment|Dort|Vend|0",
+"Redevable = ?|Collecte et verse|Mange|Joue|0",
+"Assiette = ?|Base de calcul|Assiette manger|Chaise|0",
+"Liquidation = ?|Calcul impot|Boire eau|Dormir|0",
+"Recouvrement = ?|Paiement Etat|Cachette|Fuite|0",
+"Taux = ?|Pourcentage|Taille|Poids|0",
+"Exoneration = ?|Tu ne paies pas|Paies double|Paies triple|0",
+"Impot direct?|IPR|TVA|Douane|0",
+"Impot indirect?|TVA|IS|IPR|0",
+"Qui s'enregistre?|Tout travailleur|Personne|Riches|0",
+"Delai DGI?|15 jours|1 an|10 ans|0",
+"Personne physique?|Un humain|Societe|Batiment|0",
+"Personne morale?|Une societe|Humain|Animal|0",
+"Numero Impot?|Identifiant fiscal|Tel|Maison|0",
+"Ou obtenir NIF?|A la DGI|Au marche|Au stade|0",
+"Pour NIF il faut?|Carte+Photo+Adresse|Ballon|Rien|0",
+"Declarer TVA quand?|Avant le 15|Chaque annee|Jamais|0",
+"Declarer IS quand?|Avant 31 Mars|Decembre|Jamais|0",
+"Patente quand?|Janvier|Juin|Aout|0",
+"Declaration = ?|Dire ce gagne|Mentir|Cacher|0",
+"Controle = ?|DGI verifie|DGI dort|DGI joue|0",
+"Redressement = ?|Correction|Cadeau|Fete|0",
+"Si tu ne paies pas?|Saisie forcee|Cadeau|Oubli|0",
+"Contentieux = ?|Tu reclames|Acceptes|Fuis|0",
+"Penalite retard?|10%|0%|100%|0",
+"Fraude risque?|Amende+Prison|Rien|Cadeau|0",
+"Qui supporte TVA?|Consommateur|Vendeur|Personne|0",
+"Commercant TVA = ?|Redevable|Contribuable|President|0",
+"Definitif = ?|Ne revient pas|Revient|Double|0",
+"Pecuniaire = ?|En argent|En nature|En parole|0",
+"Voie d'autorite = ?|Etat decide|Tu decides|Personne|0",
+"Sans contrepartie = ?|Pas de service|Service|Cadeau|0",
+"Exemple taxe?|Taxe passeport|TVA|IPR|0",
+"Exemple impot?|TVA|Taxe passeport|Taxe marche|0",
+"Pourquoi payer impot?|Routes, ecoles|S'amuser|Rien|0"
+];
+let B2=[
+"IPR petit salaire?|15%|30%|50%|0",
+"IPR gros salaire?|30%|10%|15%|0",
+"1.000.000 IPR 15%?|150.000 FC|100.000|300.000|0",
+"2.000.000 IPR 30%?|600.000 FC|200.000|300.000|0",
+"CNSS total?|18%|10%|30%|0",
+"CNSS patron?|13%|5%|18%|0",
+"CNSS employe?|5%|13%|18%|0",
+"500.000 CNSS?|90.000 FC|50.000|150.000|0",
+"IRL taux?|20%|10%|30%|0",
+"Loyer 200.000 IRL?|40.000 FC|20.000|60.000|0",
+"IS taux?|30%|20%|16%|0",
+"Benefice 1M IS?|300.000 FC|100.000|160.000|0",
+"Dividendes taux?|20%|10%|30%|0",
+"Dividende 500k?|100.000 FC|50.000|150.000|0",
+"Douane base?|10%|50%|100%|0",
+"1M Douane 10%?|100.000 FC|10.000|1M|0",
+"1M TVA apres douane?|176.000 FC|160.000|100.000|0",
+"Total douane 1M?|1.276.000 FC|1.100.000|1M|0",
+"Patente = ?|Forfait annuel|Pourcentage|Gratuit|0",
+"Vignette = ?|Forfait vehicule|Salaire|Loyer|0",
+"Vignette moto?|30.000 FC|500.000|1M|0",
+"Penalite retard?|10%|5%|50%|0",
+"200k retard?|20.000 FC|10.000|200.000|0",
+"Acompte IS?|40% de IS|100%|10%|0",
+"1M Acompte?|120.000 FC|300.000|40.000|0",
+"1$ = ?|2800 FC|100 FC|1000 FC|0",
+"280.000 FC = ?|100 $|10 $|1000 $|0",
+"100$ = ?|280.000 FC|28.000|2.800|0",
+"DGDA = ?|Douanes|Impots|Ecoles|0",
+"DGRAD = ?|Taxes admin|Douanes|Impots|0",
+"IPR = ?|Impot Revenus Pers.|Impot Riches|Impot Prive|0",
+"IS = ?|Impot Societes|Impot Social|Impot Simple|0",
+"IRL = ?|Impot Revenus Locatifs|Impot Rapide|Impot Local|0",
+"CNSS = ?|Caisse Securite Soc.|Centre Sport|Caisse Nouv.|0",
+"TVA est?|Indirect|Direct|Gratuit|0",
+"IPR est?|Direct|Indirect|Gratuit|0",
+"Proportionnel = ?|Meme taux|Taux monte|Gratuit|0",
+"Progressif = ?|Taux monte|Meme taux|Gratuit|0",
+"TVA est?|Proportionnel|Progressif|Gratuit|0",
+"IPR est?|Progressif|Proportionnel|Gratuit|0",
+"Si tu ne declares pas?|Penalite|Rien|Cadeau|0",
+"TVA avant?|Le 15|Le 30|Le 1er|0",
+"IS avant?|31 Mars|31 Dec|15 Janv|0",
+"Qui declare?|Tout contribuable|Riches|Personne|0",
+"GUCE donne?|RCCM+NIF 3 jours|Ballon|Rien|0",
+"Changement adresse?|15 jours|1 an|Jamais|0",
+"Changement gerant?|15 jours|1 an|Jamais|0",
+"Redressement?|Correction DGI|Cadeau|Fete|0",
+"Contentieux 1?|Lettre DGI|Tribunal|Fuite|0",
+"Contentieux 2?|Chef superieur|Police|Ecole|0"
+];
+let B3=[
+"Loi delai DGI?|Loi 004/2003| Loi 001| Aucune|0",
+"Retard TVA?|500.000 FC|10.000|Gratuit|0",
+"Benefice 0 IS?|0 FC|300.000|100.000|0",
+"Salaire 0 IPR?|0 FC|15.000|30.000|0",
+"Rien vendu?|Declare 0|Non|Cache|0",
+"Preuve TVA?|Facture normalisee|Photo|Rien|0",
+"Facture obligatoire?|Oui|Non|Parfois|0",
+"Role DGI?|Collecte TVA,IPR|Routes|Enseigner|0",
+"Role DGDA?|Collecte douanes|Collecte IPR|Enseigner|0",
+"Recouvrement vol.?|Paies toi-meme|Force|Fuis|0",
+"Recouvrement force?|Saisie|Paies toi|Cadeau|0",
+"Saisie = ?|Etat prend biens|Donne|Oublie|0",
+"Pour reclamer?|Paies puis reclames|Sans payer|Fuis|0",
+"Fraude = ?|Mentir payer moins|Payer trop|Payer temps|0",
+"Fraude amende?|50% a 100%+prison|0%|Cadeau|0",
+"Interets moratoires?|Interets retard|Cadeau|Reduction|0",
+"Controle DGI?|Plusieurs annees|1 jour|Jamais|0",
+"DGI demande?|Factures|Photos|Rien|0",
+"Declaration fausse?|Redressement|Applaudit|Oublie|0",
+"Revenus mobiliers?|20%|10%|30%|0",
+"Location 1M IRL an?|2.400.000 FC|200.000|20.000|0",
+"Loyer 500k IRL?|100.000 FC|50.000|500.000|0",
+"Salaire 800k patron?|104.000 FC|40.000|144.000|0",
+"Salaire 800k employe?|40.000 FC|104.000|144.000|0",
+"Salaire 800k total?|144.000 FC|104.000|40.000|0",
+"Benefice 5M IS?|1.500.000 FC|500.000|150.000|0",
+"Benefice 5M Acompte?|600.000 FC|1.500.000|150.000|0",
+"Dividende 2M impot?|400.000 FC|200.000|40.000|0",
+"Dividende 2M net?|1.600.000 FC|2M|400.000|0",
+"Marchandise 2M douane?|200.000 FC|20.000|2M|0",
+"2M + douane TVA?|352.000 FC|320.000|200.000|0",
+"Total douane 2M?|2.552.000 FC|2M|2.200.000|0",
+"Incidence = ?|Qui paie vraiment|Qui dort|Qui joue|0",
+"Contribuable droit?|Designe par loi|Paie vraiment|Personne|0",
+"Contribuable fait?|Paie vraiment|Designe|Personne|0",
+"TVA contribuable fait?|Consommateur|Commercant|Etat|0",
+"TVA redevable?|Commercant|Consommateur|Etat|0",
+"TVA indirecte?|Cachee prix|Directe|Gratuite|0",
+"IPR direct?|Direct salarie|Cache prix|Gratuit|0",
+"Exoneration TVA?|Produits base|Tout|Rien|0",
+"Deduction = ?|Enleve avant|Ajoute|Gratuit|0",
+"Base imposable?|Montant calcul|Gratuit|Rien|0",
+"Base 0 impot?|0|100|1000|0",
+"Taux 0% impot?|0|100|1000|0",
+"Tribunal contentieux?|Trib. Commerce|Trib. foot|Marche|0",
+"Recours hierarchique?|Chef superieur|Marche|Fuite|0",
+"Reclamation amiable?|Lettre DGI|Bagarre|Fuite|0",
+"TVA apres declaration?|Avant le 15|1 an|Jamais|0",
+"Quitus = ?|Preuve paie|Photo|Rien|0",
+"Quitus important?|Prouve en regle|Jouer|Dormir|0"
+];
+let B4=[
+"Benefice 10M IS?|3.000.000 FC|1M|0|0",
+"Salaire 3M IPR?|900.000 FC|300.000|90.000|0",
+"Salaire 3M Net?|2.100.000 FC|3M|900.000|0",
+"Salaire 3M CNSS?|540.000 FC|54.000|300.000|0",
+"2 impots retard?|10% chaque|0%|100%|0",
+"1M retard penalite?|100.000 FC|10.000|1M|0",
+"Loi procedure?|Loi 004/2003|Loi 001|Aucune|0",
+"Article NIF?|Art.1 LPF|Art.100|Art.50|0",
+"Signaler changement?|15 jours|30 jours|1 an|0",
+"Pas enregistre?|Amende|Rien|Cadeau|0",
+"Fait gener. TVA?|Vente|Naissance|Mariage|0",
+"Fait gener. IPR?|Paiement salaire|Naissance|Mariage|0",
+"Fait gener. IS?|Benefice|Naissance|Mariage|0",
+"Fait gener. IRL?|Loyer|Naissance|Mariage|0",
+"Exigibilite TVA?|Moment payer|Dormir|Jamais|0",
+"Assujetti TVA?|Doit collecter|Exempte|Enfant|0",
+"Non-assujetti?|Ne collecte pas|Collecte|Dort|0",
+"Seuil TVA?|Chiffre affaires|Age|Taille|0",
+"CA petit?|Peut-etre non-assuj.|Toujours|Jamais|0",
+"Retenue IPR?|Patron retient|Employe|Personne|0",
+"Qui verse IPR?|Le patron|Employe|Personne|0",
+"Qui verse IRL?|Locataire/bailleur|Personne|Enfant|0",
+"Loyer 1M IRL?|200.000 FC|100.000|20.000|0",
+"Bailleur 1M?|Declare IRL|Rien|Fuite|0",
+"Double imposition?|Paie 2 fois|Paie 1 fois|Ne paie pas|0",
+"Convention fiscale?|Accord pays|Accord foot|Rien|0",
+"Paradis fiscal?|Peu d'impot|Beaucoup|Sans ecole|0",
+"Evasion = ?|Eviter illegal|Payer temps|Payer trop|0",
+"Optimisation = ?|Payer moins legal|Frauder|Ne pas payer|0",
+"Evasion vs Optim.?|Illegale vs Legale|Pareil|Legales|0",
+"Controle pieces?|Verifie papiers|Dort|Joue|0",
+"Controle place?|Vient chez toi|Dort|Joue|0",
+"Droit communication?|Demande banque|Rien|Dort|0",
+"Droit visite?|Visite local|Ne peut pas|Dort|0",
+"Prescription?|Delai DGI|Delai jouer|Delai dormir|0",
+"Paie trop?|Demande remboursement|Rien|Fuite|0",
+"Degrevement?|Reduction impot|Augmentation|Rien|0",
+"Remise gracieuse?|Pardonne penalite|Augmente|Dort|0",
+"Surcis?|Delai payer|Immediat|Fuite|0",
+"Echelonnement?|Plusieurs fois|1 fois|Ne paie pas|0",
+"Difficulte?|Echelonnement|Rien|Fuite|0",
+"Preuve enregist.?|Attestation NIF|Photo|Rien|0",
+"e-NIF = ?|Portail NIF|Jeu|Reseau|0",
+"i-impots = ?|Declare en ligne|Jeu|Marche|0",
+"Pour i-impots?|NIF+Email+MDP|Ballon|Rien|0",
+"i-impots panne?|Declaration papier|Ne declare pas|Fuite|0",
+"Declare 0 mais vendu?|Fraude|Honnetete|Cadeau|0",
+"Oublie declarer?|Omission|Honnetete|Cadeau|0",
+"Omission amende?|10%+interets|0%|Cadeau|0",
+"Fraude grave?|Prison+100%|Rien|Cadeau|0"
+];
+let BANQUE={"1":B1,"2":B2,"3":B3,"4":B4};
+let score=0, deja={}, current=[];
+let classeActuelle="1";
+let vus={"1":new Set(),"2":new Set(),
+"3":new Set(),"4":new Set()};
+let noms={"1":"1ère
+ let noms={};
+noms["1"]="1ere Humanite";
+noms["2"]="2eme Humanite";
+noms["3"]="3eme Humanite";
+noms["4"]="4eme Humanite";
+ function ouvrirExamen(c){
+classeActuelle=c;
+document.getElementById(
+"classeAffichee").innerText=noms[c];
+recommencerExam();
+}
+function recommencerExam(){
+score=0;
+document.getElementById(
+"scoreExam").innerText="0 / 10";
+document.getElementById(
+"resExam").style.display="none";
+let pool=BANQUE[classeActuelle];
+let dispo=[];
+for(let i=0;i<pool.length;i++){
+if(!vus[classeActuelle].has(i))
+dispo.push(i);
+}
+if(dispo.length<10){
+vus[classeActuelle].clear();
+dispo=[];
+for(let i=0;i<pool.length;i++)
+dispo.push(i);
+}
+for(let i=dispo.length-1;i>0;i--){
+let j=Math.floor(
+Math.random()*(i+1));
+let tmp=dispo[i];
+dispo[i]=dispo[j];
+dispo[j]=tmp;
+}
+let choisis=dispo.slice(0,10);
+choisis.forEach(function(idx){
+vus[classeActuelle].add(idx);
+});
+current=choisis.map(function(idx){
+let p=pool[idx].split("|");
+return {q:p[0],
+opts:[p[1],p[2],p[3]],
+bon:Number(p[4])};
+});
+deja={};
+document.getElementById(
+"vusExam").innerText=
+vus[classeActuelle].size+" / 50";
+let html="";
+current.forEach(function(item,i){
+html+="<div class=q><h3>"+
+(i+1)+". "+item.q+"</h3>";
+item.opts.forEach(function(o,j){
+html+="<button onclick="+
+"repondreExam("+i+","+j+",this)>"+
+o+"</button>";
+});
+html+="<div id=corr"+i+
+" style=display:none></div></div>";
+});
+document.getElementById(
+"listeQuestions").innerHTML=html;
+}
+function repondreExam(i,j,btn){
+if(deja[i]) return;
+deja[i]=true;
+let corr=document.getElementById(
+"corr"+i);
+let nb=Object.keys(deja).length;
+if(j===current[i].bon){
+score++;
+btn.classList.add("bon");
+corr.style.display="block";
+corr.innerHTML="BONNE REPONSE";
+}else{
+btn.classList.add("mauvais");
+corr.style.display="block";
+corr.innerHTML="FAUX Bonne : "+
+current[i].opts[current[i].bon];
+}
+document.getElementById(
+"scoreExam").innerText=score+" / 10";
+if(nb===10){
+let res=document.getElementById(
+"resExam");
+res.style.display="block";
+if(score>=6)
+res.innerHTML="REUSSI "+
+score+"/10 en "+noms[classeActuelle];
+else
+res.innerHTML="ECHEC "+
+score+"/10 Il faut 6/10";
+}
+}
+function taux(){
+let t=Number(document.getElementById(
+"tauxDollar").value);
+if(!t) t=2800;
+document.getElementById(
+"tauxAff").innerText=t+" FC";
+return t;
+}
 function fmt(n){
-return Number(n).toLocaleString()
-+' FC'
+return Number(n).toLocaleString()+" FC";
+}
+function fmtD(n){
+let t=taux();
+return "("+(n/t).toFixed(2)+" $)";
+}
+function convertir(){
+let fc=Number(document.getElementById(
+"fcVersDollar").value);
+let r=document.getElementById(
+"resConvert");
+if(!fc){
+r.innerHTML="Ecris un montant";
+return;
+}
+r.innerHTML=fmt(fc)+" "+fmtD(fc);
+}
+function convertir2(){
+let d=Number(document.getElementById(
+"dollarVersFc").value);
+let r=document.getElementById(
+"resConvert2");
+if(!d){
+r.innerHTML="Ecris un montant";
+return;
+}
+let t=taux();
+r.innerHTML=fmt(d*t)+" "+d+" $";
 }
 function calculDelai(){
 let d=document.getElementById(
-'dateDebut').value;
+"dateDebut").value;
 if(!d){
-alert('Choisis une date !');
+alert("Choisis une date");
 return;
 }
 let debut=new Date(d);
 let limite=new Date(debut);
-limite.setDate(
-limite.getDate()+15);
-let opt={
-day:'numeric',
-month:'long',
-year:'numeric'
-};
+limite.setDate(limite.getDate()+15);
 let r=document.getElementById(
-'resDelai');
-r.style.display='block';
-r.innerHTML=
-'Tu as commence le : '+
-debut.toLocaleDateString(
-'fr-FR',opt)+
-'<br>⏰ Limite DGI : '+
-limite.toLocaleDateString(
-'fr-FR',opt)+
-'<br>✅ Tu as 15 JOURS !'+
-'<br>⚠️ Apres = AMENDE !'+
-'<br><br>Physique : 15 jours'+
-'<br>Morale : 15 jours';
+"resDelai");
+r.style.display="block";
+r.innerHTML="Limite : "+
+limite.toLocaleDateString()+
+" 15 JOURS";
 }
 function machine(){
 let t=document.getElementById(
-'typeImpot').value;
+"typeImpot").value;
 let m=Number(document.getElementById(
-'montantMachine').value);
+"montantMachine").value);
 let r=document.getElementById(
-'resMachine');
+"resMachine");
 if(!m){
-r.innerHTML='Ecris un montant !';
+r.innerHTML="Ecris un montant";
 return;
 }
-let txt='';
-if(t=='tva'){
-txt='TVA 16% : '+fmt(m*0.16)+
-'<br>Total : '+fmt(m*1.16);
+let txt="";
+if(t=="tva")
+txt="TVA : "+fmt(m*0.16)+
+" Total : "+fmt(m*1.16);
+if(t=="ipr"){
+let tx=m<1000000?0.15:0.30;
+txt="IPR : "+fmt(m*tx)+
+" Net : "+fmt(m*(1-tx));
 }
-if(t=='ipr'){
-let taux=m<1000000?0.15:0.30;
-txt='IPR '+ (taux*100) +'% : '+
-fmt(m*taux)+
-'<br>Net : '+fmt(m*(1-taux));
-}
-if(t=='is'){
-txt='IS 30% : '+fmt(m*0.30)+
-'<br>Reste : '+fmt(m*0.70);
-}
-if(t=='irl'){
-txt='IRL 20% : '+fmt(m*0.20)+
-'<br>Reste : '+fmt(m*0.80);
-}
-if(t=='cnss'){
-txt='Patron 13% : '+fmt(m*0.13)+
-'<br>Employe 5% : '+fmt(m*0.05)+
-'<br>Total 18% : '+fmt(m*0.18);
-}
-if(t=='dividende'){
-txt='Impot 20% : '+fmt(m*0.20)+
-'<br>Net : '+fmt(m*0.80);
-}
-if(t=='douane'){
+if(t=="is")
+txt="IS : "+fmt(m*0.30)+
+" Reste : "+fmt(m*0.70);
+if(t=="irl")
+txt="IRL : "+fmt(m*0.20)+
+" Reste : "+fmt(m*0.80);
+if(t=="cnss")
+txt="Patron : "+fmt(m*0.13)+
+" Employe : "+fmt(m*0.05)+
+" Total : "+fmt(m*0.18);
+if(t=="dividende")
+txt="Impot : "+fmt(m*0.20)+
+" Net : "+fmt(m*0.80);
+if(t=="douane"){
 let d=m*0.10;
-let tva=(m+d)*0.16;
-txt='Douane 10% : '+fmt(d)+
-'<br>TVA : '+fmt(tva)+
-'<br>Total taxes : '+fmt(d+tva)+
-'<br>Total : '+fmt(m+d+tva);
+let tv=(m+d)*0.16;
+txt="Douane : "+fmt(d)+
+" TVA : "+fmt(tv)+
+" Total : "+fmt(m+d+tv);
 }
-if(t=='penalite'){
-txt='Penalite 10% : '+fmt(m*0.10)+
-'<br>Total : '+fmt(m*1.10);
-}
-if(t=='acompte'){
+if(t=="penalite")
+txt="Penalite : "+fmt(m*0.10)+
+" Total : "+fmt(m*1.10);
+if(t=="acompte"){
 let is=m*0.30;
-txt='IS total : '+fmt(is)+
-'<br>Acompte 40% : '+fmt(is*0.40);
+txt="IS : "+fmt(is)+
+" Acompte : "+fmt(is*0.40);
 }
-r.innerHTML='Montant : '+fmt(m)+
-'<br>'+txt;
+r.innerHTML="Montant : "+fmt(m)+" "+txt;
 }
 function cTVA(){
 let m=Number(document.getElementById(
-'mTVA').value);
-if(!m)return;
-let r=document.getElementById('rTVA');
-r.style.display='block';
-r.innerHTML='TVA : '+fmt(m*0.16)+
-'<br>Total : '+fmt(m*1.16);
+"mTVA").value);
+if(!m) return;
+let r=document.getElementById("rTVA");
+r.style.display="block";
+r.innerHTML="TVA : "+fmt(m*0.16)+
+" Total : "+fmt(m*1.16);
 }
 function cIPR(){
 let m=Number(document.getElementById(
-'mIPR').value);
-if(!m)return;
-let taux=m<1000000?0.15:0.30;
-let r=document.getElementById('rIPR');
-r.style.display='block';
-r.innerHTML='IPR : '+fmt(m*taux)+
-'<br>Net : '+fmt(m*(1-taux));
+"mIPR").value);
+if(!m) return;
+let tx=m<1000000?0.15:0.30;
+let r=document.getElementById("rIPR");
+r.style.display="block";
+r.innerHTML="IPR : "+fmt(m*tx)+
+" Net : "+fmt(m*(1-tx));
 }
 function cIS(){
 let m=Number(document.getElementById(
-'mIS').value);
-if(!m)return;
-let r=document.getElementById('rIS');
-r.style.display='block';
-r.innerHTML='IS : '+fmt(m*0.30)+
-'<br>Reste : '+fmt(m*0.70);
+"mIS").value);
+if(!m) return;
+let r=document.getElementById("rIS");
+r.style.display="block";
+r.innerHTML="IS : "+fmt(m*0.30)+
+" Reste : "+fmt(m*0.70);
 }
 function cIRL(){
 let m=Number(document.getElementById(
-'mIRL').value);
-if(!m)return;
-let r=document.getElementById('rIRL');
-r.style.display='block';
-r.innerHTML='IRL : '+fmt(m*0.20)+
-'<br>Reste : '+fmt(m*0.80);
+"mIRL").value);
+if(!m) return;
+let r=document.getElementById("rIRL");
+r.style.display="block";
+r.innerHTML="IRL : "+fmt(m*0.20)+
+" Reste : "+fmt(m*0.80);
 }
 function cCNSS(){
 let m=Number(document.getElementById(
-'mCNSS').value);
-if(!m)return;
-let r=document.getElementById('rCNSS');
-r.style.display='block';
-r.innerHTML='Patron : '+fmt(m*0.13)+
-'<br>Employe : '+fmt(m*0.05)+
-'<br>Total : '+fmt(m*0.18);
+"mCNSS").value);
+if(!m) return;
+let r=document.getElementById("rCNSS");
+r.style.display="block";
+r.innerHTML="Patron : "+fmt(m*0.13)+
+" Employe : "+fmt(m*0.05)+
+" Total : "+fmt(m*0.18);
 }
 function cDiv(){
 let m=Number(document.getElementById(
-'mDiv').value);
-if(!m)return;
-let r=document.getElementById('rDiv');
-r.style.display='block';
-r.innerHTML='Impot : '+fmt(m*0.20)+
-'<br>Net : '+fmt(m*0.80);
+"mDiv").value);
+if(!m) return;
+let r=document.getElementById("rDiv");
+r.style.display="block";
+r.innerHTML="Impot : "+fmt(m*0.20)+
+" Net : "+fmt(m*0.80);
 }
 function cDouane(){
 let m=Number(document.getElementById(
-'mDouane').value);
-if(!m)return;
+"mDouane").value);
+if(!m) return;
 let d=m*0.10;
-let tva=(m+d)*0.16;
-let r=document.getElementById('rDouane');
-r.style.display='block';
-r.innerHTML='Douane : '+fmt(d)+
-'<br>TVA : '+fmt(tva)+
-'<br>Total : '+fmt(m+d+tva);
+let tv=(m+d)*0.16;
+let r=document.getElementById(
+"rDouane");
+r.style.display="block";
+r.innerHTML="Douane : "+fmt(d)+
+" TVA : "+fmt(tv)+
+" Total : "+fmt(m+d+tv);
 }
 function cPen(){
 let m=Number(document.getElementById(
-'mPen').value);
-if(!m)return;
-let r=document.getElementById('rPen');
-r.style.display='block';
-r.innerHTML='Penalite : '+fmt(m*0.10)+
-'<br>Total : '+fmt(m*1.10);
+"mPen").value);
+if(!m) return;
+let r=document.getElementById("rPen");
+r.style.display="block";
+r.innerHTML="Penalite : "+fmt(m*0.10)+
+" Total : "+fmt(m*1.10);
 }
 function cAcompte(){
 let m=Number(document.getElementById(
-'mAcompte').value);
-if(!m)return;
+"mAcompte").value);
+if(!m) return;
 let is=m*0.30;
-let r=document.getElementById('rAcompte');
-r.style.display='block';
-r.innerHTML='IS : '+fmt(is)+
-'<br>Acompte : '+fmt(is*0.40);
+let r=document.getElementById(
+"rAcompte");
+r.style.display="block";
+r.innerHTML="IS : "+fmt(is)+
+" Acompte : "+fmt(is*0.40);
 }
 function cPatente(){
 let m=Number(document.getElementById(
-'mPatente').value);
-if(!m)return;
-let r=document.getElementById('rPatente');
-r.style.display='block';
-r.innerHTML='Patente par an : '+fmt(m);
+"mPatente").value);
+if(!m) return;
+let r=document.getElementById(
+"rPatente");
+r.style.display="block";
+r.innerHTML="Patente : "+fmt(m);
 }
 function cVignette(){
 let m=Number(document.getElementById(
-'mVignette').value);
-if(!m)return;
-let r=document.getElementById('rVignette');
-r.style.display='block';
-r.innerHTML='Vignette par an : '+fmt(m);
+"mVignette").value);
+if(!m) return;
+let r=document.getElementById(
+"rVignette");
+r.style.display="block";
+r.innerHTML="Vignette : "+fmt(m);
 }
 function repondre(){
 let q=document.getElementById(
-'question').value.toLowerCase();
-let r=document.getElementById('reponse');
-r.style.display='block';
-if(q.includes('15')||
-q.includes('delai')||
-q.includes('enregistr')){
-r.innerHTML='DELAI DGI = 15 JOURS ! '+
-'Physique = 15 jours, '+
-'Morale = 15 jours.';
-}
-else if(q.includes('tva')){
-r.innerHTML='TVA = Taxe sur Valeur '+
-'Ajoutee. 16% en RDC.';
-}
-else if(q.includes('ipr')){
-r.innerHTML='IPR = Impot sur salaires. '+
-'15% a 30%.';
-}
-else if(q.includes('is')){
-r.innerHTML='IS = Impot Societes. '+
-'30% sur benefices.';
-}
-else if(q.includes('irl')){
-r.innerHTML='IRL = Impot Loyers. '+
-'20% sur loyers.';
-}
-else if(q.includes('taxe')){
-r.innerHTML='TAXE = Paiement en '+
-'echange d un service.';
-}
-else if(q.includes('impot')){
-r.innerHTML='IMPOT selon Gaston Jeze : '+
-'Prestation pecuniaire, '+
-'obligatoire, sans contrepartie.';
-}
-else if(q.includes('numero')){
-r.innerHTML='NUMERO IMPOT = Identifiant '+
-'fiscal. Demande en 15 jours a la DGI.';
-}
-else if(q.includes('dgi')){
-r.innerHTML='DGI = Direction Generale '+
-'des Impots. Delai = 15 jours.';
-}
-else if(q.includes('penalite')){
-r.innerHTML='PENALITE = Retard = +10% '+
-'+ interets. Paie avant le 15 !';
-}
-else if(q.includes('gaston')){
-r.innerHTML='GASTON JEZE : Prestation '+
-'pecuniaire, obligatoire, '+
-'sans contrepartie.';
-}
-else{
-r.innerHTML='Relis la theorie en haut. '+
-'Ecris : TVA, IPR, IS, Taxe, '+
-'DGI, 15 jours, Numero Impot.';
-}
+"question").value.toLowerCase();
+let r=document.getElementById(
+"reponse");
+r.style.display="block";
+if(q.includes("dollar"))
+r.innerHTML="1 dollar = "+
+taux()+" FC";
+else if(q.includes("tva"))
+r.innerHTML="TVA = 16 pourcent";
+else if(q.includes("ipr"))
+r.innerHTML="IPR = Impot salaires";
+else if(q.includes("is"))
+r.innerHTML="IS = 30 pourcent";
+else if(q.includes("gaston"))
+r.innerHTML="GASTON JEZE : "+
+"Prestation pecuniaire";
+else
+r.innerHTML="Relis la theorie";
 }
 </script>
 </body>
- </html>
+</html>
